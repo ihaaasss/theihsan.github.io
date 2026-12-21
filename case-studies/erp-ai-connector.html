@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Giving staff governed AI access to ERP data — Ihsan Ullah</title>
+<meta name="description" content="Case study: a custom connector that gives staff permission-controlled AI access to live ERP data, with MFA sign-in and confirmation before any write."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/main.css"/>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="../index.html" class="nav-logo">Ihsan Ullah</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#scope">Scope</a></li>
+    <li><a href="../index.html#systems">Systems built</a></li>
+    <li><a href="../index.html#case-studies" class="active">Case studies</a></li>
+    <li><a href="../index.html#career">Career</a></li>
+    <li><a href="../technical-work.html">Technical work</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+<div class="cs-header">
+  <div class="cs-header-inner">
+    <a href="../index.html#case-studies" class="cs-back">All case studies</a>
+    <div class="cs-tags"><span class="tag tag-production">In production</span></div>
+    <h1 class="cs-title">Giving staff governed AI access to ERP data</h1>
+    <div class="cs-meta">Multi-entity construction group, Abu Dhabi, UAE. AI and business systems.</div>
+  </div>
+</div>
+
+<div class="cs-summary">
+  <dl>
+    <div><dt>Problem</dt><dd>ERP answers depended on whoever could run the right report</dd></div>
+    <div><dt>What I built</dt><dd>A connector between an AI assistant and the ERP, with its own access control</dd></div>
+    <div><dt>Result</dt><dd>Purchasing and finance questions answered in conversation, inside each user's permissions</dd></div>
+  </dl>
+</div>
+
+<div class="cs-section" style="border-top:none;">
+  <div class="cs-section-num">01. Context and problem</div>
+  <h2 class="cs-section-title">The data was in the ERP. Getting it out was the slow part.</h2>
+  <p>The group runs procurement, cost control and accounts on a construction ERP. Everyday questions, such as which purchase orders are late, what a supplier is owed, or where a requisition is stuck, had answers in the system, but reaching them meant knowing which screen or report to use, or asking someone who did.</p>
+  <p>Management wanted staff to use an AI assistant for this. The risk was obvious: an assistant with open access to finance and payroll data is a liability, and one that can post transactions unchecked is worse.</p>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">02. My responsibility</div>
+  <h2 class="cs-section-title">Design, build, security model and rollout</h2>
+  <p>I designed and built the connector end to end, set its security model, run the server it is hosted on, and manage who is allowed to use it. I also raised the question of API access with the ERP vendor and set up a dedicated service identity for it.</p>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">03. Design</div>
+  <h2 class="cs-section-title">The assistant never touches the ERP directly</h2>
+  <p>Every request passes through the connector, which decides what the signed-in person may see or do before anything reaches the ERP.</p>
+<div class="diagram-box"><svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Request path. The connector and the confirmation step are the two control points." style="width:100%;height:auto;font-family:Barlow,Arial,sans-serif;">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2251CC"/></marker></defs>
+<rect x="20" y="40" width="117" height="70" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="78" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Staff member</text>
+<text x="78" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">asks in plain language</text>
+<line x1="137" y1="75" x2="168" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="171" y="40" width="117" height="70" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="229" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">AI assistant</text>
+<text x="229" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">chooses a tool</text>
+<line x1="288" y1="75" x2="319" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="322" y="40" width="117" height="70" fill="#e8eeff" stroke="#2251CC" stroke-width="1.5"/>
+<text x="380" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Connector</text>
+<text x="380" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">sign-in, MFA,</text>
+<text x="380" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">per-user permissions</text>
+<line x1="438" y1="75" x2="469" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="472" y="40" width="117" height="70" fill="#fef3e2" stroke="#b45309" stroke-width="1.5"/>
+<text x="531" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Confirmation</text>
+<text x="531" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">required before</text>
+<text x="531" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">any write</text>
+<line x1="589" y1="75" x2="620" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="623" y="40" width="117" height="70" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="682" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">ERP</text>
+<text x="682" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">API and reporting</text>
+<text x="682" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">database</text>
+</svg><div class="diagram-caption">Request path. The connector and the confirmation step are the two control points.</div></div>
+  <ul>
+    <li><strong>Sign-in.</strong> Staff use their work account with an authenticator code. Nobody can connect until I have added them in the admin portal.</li>
+    <li><strong>Permissions.</strong> Access is granted per person and per area. Sensitive areas such as payroll are off unless granted individually.</li>
+    <li><strong>Company scope.</strong> The group has several legal entities in the ERP. Each request is scoped to one, and writes were enabled first in a test company, then in the main one.</li>
+    <li><strong>Writes.</strong> Any change is shown to the person in full, with the target company and the exact values, and is only sent after they confirm.</li>
+    <li><strong>Reads.</strong> History and reporting come from a read-only reporting copy refreshed every few minutes, so heavy questions do not load the live system. The assistant states how fresh the data is when it matters.</li>
+  </ul>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">04. What it covers</div>
+  <h2 class="cs-section-title">The questions people were already asking</h2>
+  <ul>
+    <li>Purchase orders: open, late, by supplier or by project, with line detail and price history.</li>
+    <li>Requisitions: what is pending, with whom, and for how long, including escalation to the next approver when someone is away.</li>
+    <li>Suppliers: balances, invoices and payments, and reconciliation of orders against deliveries and invoices.</li>
+    <li>Projects and accounts: job cost against budget, plant and stock, and the trial balance.</li>
+    <li>Recurring work: the monthly renewal of internal plant hire, prepared as a list for review and posted after approval.</li>
+  </ul>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">05. Before and after</div>
+  <h2 class="cs-section-title">What changed for the people using it</h2>
+  <table class="before-after">
+    <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <tbody>
+    <tr><td>Finding a late order meant opening the ERP and filtering by hand</td><td>One question returns the late orders with supplier and days overdue</td></tr>
+    <tr><td>A requisition stuck with an absent approver waited until someone noticed</td><td>Pending requisitions can be listed by approver and waiting time, then escalated</td></tr>
+    <tr><td>Access to data followed whoever had an ERP login and knew the screens</td><td>Access is granted per person in one portal and can be removed in one place</td></tr>
+    <tr><td>AI use was an open question with no guardrails</td><td>AI use runs through one controlled route with confirmation before changes</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">06. Verification</div>
+  <h2 class="cs-section-title">Tested in a sandbox company first</h2>
+  <p>I tested every write path in the ERP's test company before enabling it for the main one, and checked answers against the ERP's own screens and reports. Where the reporting copy can lag behind the live system, the connector says so instead of presenting old figures as current.</p>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">07. Status and limits</div>
+  <h2 class="cs-section-title">Live, with a staged rollout</h2>
+  <p>The connector is in use and is being rolled out to staff in stages. Approving or rejecting requisitions is deliberately left in the ERP itself for now. I have not published usage figures here because the rollout is still under way.</p>
+  <div class="cs-callout"><strong>What is shown here.</strong> The diagram is a schematic of the design. It contains no hostnames, credentials or company data.</div>
+</div>
+
+<div class="cs-nav-footer">
+  <a href="vendor-integration.html">Previous: Vendor verification</a>
+  <a href="hrms.html">Next: A production HRMS</a>
+</div>
+</main>
+
+<footer><p>© 2026 <span>Ihsan Ullah</span>. Senior IT Engineer, Abu Dhabi, UAE.</p></footer>
+</body>
+</html>

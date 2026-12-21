@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Auditing a 107-line telecom account and closing the control gaps — Ihsan Ullah</title>
+<meta name="description" content="Case study: a line-by-line audit of a 107-line corporate telecom account, traced to its root cause in employee master data, with three controls designed to prevent recurrence."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/main.css"/>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="../index.html" class="nav-logo">Ihsan Ullah</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#scope">Scope</a></li>
+    <li><a href="../index.html#systems">Systems built</a></li>
+    <li><a href="../index.html#case-studies" class="active">Case studies</a></li>
+    <li><a href="../index.html#career">Career</a></li>
+    <li><a href="../technical-work.html">Technical work</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+<div class="cs-header">
+  <div class="cs-header-inner">
+    <a href="../index.html#case-studies" class="cs-back">All case studies</a>
+    <div class="cs-tags"><span class="tag tag-production">In production</span></div>
+    <h1 class="cs-title">Auditing a 107-line telecom account and closing the control gaps</h1>
+    <div class="cs-meta">Multi-entity construction group, Abu Dhabi, UAE. Cost and controls.</div>
+  </div>
+</div>
+
+<div class="cs-summary">
+  <dl>
+    <div><dt>Problem</dt><dd>A corporate mobile account nobody could reconcile to actual staff</dd></div>
+    <div><dt>What I did</dt><dd>Audited every line, found the root cause, designed three controls</dd></div>
+    <div><dt>Result</dt><dd>Idle lines and unauthorised charges identified; entry verification now mandatory</dd></div>
+  </dl>
+</div>
+
+<div class="cs-section" style="border-top:none;">
+  <div class="cs-section-num">01. Context and problem</div>
+  <h2 class="cs-section-title">The bill was being paid. Nobody could say it was right.</h2>
+  <p>The group's corporate mobile account holds about 107 lines plus fixed data services. Lines are spread across head office and project sites. The monthly invoice was paid, but there was no dependable link between each line and a current employee.</p>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">02. My responsibility</div>
+  <h2 class="cs-section-title">Account owner for IT, and the person who asked the question</h2>
+  <p>I manage the telecom account as part of IT. I started the audit because I could not confirm, line by line, who was using what.</p>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">03. Investigation</div>
+  <h2 class="cs-section-title">Line by line against payroll</h2>
+  <ul>
+    <li>Reviewed the invoices line by line instead of by total, looking at activity, plan and add-on charges for each number.</li>
+    <li>Matched the contact list for company lines, about 108 entries, against a payroll export of 312 employees. Names were recorded inconsistently, so I used fuzzy matching and then checked the uncertain matches by hand.</li>
+    <li>Compared the result with the employee records held in the ERP.</li>
+  </ul>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">04. Findings</div>
+  <h2 class="cs-section-title">Three kinds of leakage</h2>
+  <ul>
+    <li><strong>Zero-activity lines.</strong> Lines that were being billed with no usage.</li>
+    <li><strong>Unauthorised add-on charges.</strong> Value-added services billed on lines where nobody had approved them.</li>
+    <li><strong>A misclassified cost.</strong> Handset financing recorded in the wrong category, which distorted how telecom spend was reported.</li>
+  </ul>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">05. Root cause</div>
+  <h2 class="cs-section-title">A data problem, not a telecom problem</h2>
+  <p>Employee master data was maintained in the ERP, but telecom records were never updated from it. When someone joined, moved site or left, nothing prompted a change to their line. Site teams were also slow to supply accurate employee details. The billing errors were a symptom of two record sets drifting apart.</p>
+<div class="diagram-box"><svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How the variance built up. The missing link is the second step." style="width:100%;height:auto;font-family:Barlow,Arial,sans-serif;">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2251CC"/></marker></defs>
+<rect x="20" y="40" width="154" height="70" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="97" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Employee joins,|moves or leaves</text>
+<text x="97" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">recorded in the ERP</text>
+<line x1="174" y1="75" x2="206" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="208" y="40" width="154" height="70" fill="#fef3e2" stroke="#b45309" stroke-width="1.5"/>
+<text x="286" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">No link</text>
+<text x="286" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">telecom records</text>
+<text x="286" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">not updated</text>
+<line x1="363" y1="75" x2="394" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="397" y="40" width="154" height="70" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="474" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Line keeps billing</text>
+<text x="474" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">idle or assigned</text>
+<text x="474" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">to the wrong person</text>
+<line x1="552" y1="75" x2="582" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="586" y="40" width="154" height="70" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="663" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Invoice paid</text>
+<text x="663" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">variance never</text>
+<text x="663" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">surfaces</text>
+</svg><div class="diagram-caption">How the variance built up. The missing link is the second step.</div></div>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">06. What I designed</div>
+  <h2 class="cs-section-title">Three controls, one at each point where the data can drift</h2>
+  <ul>
+    <li><strong>Entry verification.</strong> A passport or Emirates ID copy is required before IT creates an account, issues an email address, allocates a SIM or assigns equipment.</li>
+    <li><strong>Monthly reconciliation.</strong> The telecom line list is checked against the employee master data every month.</li>
+    <li><strong>Exit clearance.</strong> Final settlement requires IT clearance: equipment returned, access revoked and no outstanding IT liabilities.</li>
+  </ul>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">07. Before and after</div>
+  <h2 class="cs-section-title">What changed</h2>
+  <table class="before-after">
+    <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <tbody>
+    <tr><td>Lines were issued on request, without identity verification</td><td>Identity document required before any account, SIM or asset is issued</td></tr>
+    <tr><td>The invoice was checked as a total</td><td>Each line is reviewed against a named employee</td></tr>
+    <tr><td>Leavers could exit with a live line and company equipment</td><td>Exit clearance by IT proposed as a condition of final settlement</td></tr>
+    <tr><td>Telecom findings stayed inside IT</td><td>Findings and controls presented to HR, finance and management together</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">08. Status and limits</div>
+  <h2 class="cs-section-title">One control in force, two with management</h2>
+  <p>Entry verification is in force. Monthly reconciliation and exit clearance were presented to HR, finance and management for approval, and I am validating employee records across systems to close the remaining gaps. I have not published savings figures because the line changes are still being agreed.</p>
+  <div class="cs-callout"><strong>What is shown here.</strong> No phone numbers, employee names or invoice values appear on this page.</div>
+</div>
+
+<div class="cs-nav-footer">
+  <a href="hrms.html">Previous: A production HRMS</a>
+  <a href="network-reliability.html">Next: Network reliability</a>
+</div>
+</main>
+
+<footer><p>© 2026 <span>Ihsan Ullah</span>. Senior IT Engineer, Abu Dhabi, UAE.</p></footer>
+</body>
+</html>

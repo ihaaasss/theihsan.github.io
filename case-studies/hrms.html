@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Building a production HRMS in-house — Ihsan Ullah</title>
+<meta name="description" content="Case study: a production HRMS built in-house with role-based access, audit logs, onboarding workflows, WhatsApp notifications and SharePoint document storage."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/main.css"/>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="../index.html" class="nav-logo">Ihsan Ullah</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#scope">Scope</a></li>
+    <li><a href="../index.html#systems">Systems built</a></li>
+    <li><a href="../index.html#case-studies" class="active">Case studies</a></li>
+    <li><a href="../index.html#career">Career</a></li>
+    <li><a href="../technical-work.html">Technical work</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+<div class="cs-header">
+  <div class="cs-header-inner">
+    <a href="../index.html#case-studies" class="cs-back">All case studies</a>
+    <div class="cs-tags"><span class="tag tag-production">In production</span></div>
+    <h1 class="cs-title">Building a production HRMS in-house</h1>
+    <div class="cs-meta">Multi-entity construction group, Abu Dhabi, UAE. Software and process.</div>
+  </div>
+</div>
+
+<div class="cs-summary">
+  <dl>
+    <div><dt>Problem</dt><dd>Employee records and documents had no single controlled home</dd></div>
+    <div><dt>What I built</dt><dd>A full-stack HRMS with role-based access and document storage in SharePoint</dd></div>
+    <div><dt>Result</dt><dd>One system of record for employee profiles, documents and onboarding</dd></div>
+  </dl>
+</div>
+
+<div class="cs-section" style="border-top:none;">
+  <div class="cs-section-num">01. Context and problem</div>
+  <h2 class="cs-section-title">HR data needed a system, not a set of files</h2>
+  <p>A contracting group carries a lot of people data: profiles, contracts, identity documents, visas and their expiry dates. HR, IT and administration each needed parts of it, and IT needed it to be right before issuing accounts, SIM cards or equipment.</p>
+  <p>Rather than fit the company around a general HR suite, I built a focused system shaped around how it actually onboards and tracks people.</p>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">02. My responsibility</div>
+  <h2 class="cs-section-title">Sole designer and developer</h2>
+  <p>I designed the data model, wrote the application, deployed it and maintain it. The code lives in a private repository and deploys to the server through version control.</p>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">03. How it evolved</div>
+  <h2 class="cs-section-title">From a prototype to a full-stack rebuild</h2>
+  <p>The first version was a browser-based prototype that stored its data locally. It proved the screens and the workflow, and it also showed the limit: no shared data, no access control and no audit trail. I rebuilt it as a full-stack application on PHP and MySQL and have released it in versions since.</p>
+<div class="diagram-box"><svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Release path, from prototype to the current production system." style="width:100%;height:auto;font-family:Barlow,Arial,sans-serif;">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2251CC"/></marker></defs>
+<rect x="20" y="40" width="154" height="70" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="97" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Prototype</text>
+<text x="97" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">browser storage,</text>
+<text x="97" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">single user</text>
+<line x1="174" y1="75" x2="206" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="208" y="40" width="154" height="70" fill="#e8eeff" stroke="#2251CC" stroke-width="1.5"/>
+<text x="286" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Full-stack rebuild</text>
+<text x="286" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">PHP and MySQL,</text>
+<text x="286" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">shared data</text>
+<line x1="363" y1="75" x2="394" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="397" y="40" width="154" height="70" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="474" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Controls</text>
+<text x="474" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">roles, audit logs,</text>
+<text x="474" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">data health checks</text>
+<line x1="552" y1="75" x2="582" y2="75" stroke="#2251CC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="586" y="40" width="154" height="70" fill="#ffffff" stroke="#9fb4d6" stroke-width="1.5"/>
+<text x="663" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="#0f1b33">Documents</text>
+<text x="663" y="88" text-anchor="middle" font-size="10.5" fill="#56657f">SharePoint storage</text>
+<text x="663" y="101" text-anchor="middle" font-size="10.5" fill="#56657f">via Microsoft Graph</text>
+</svg><div class="diagram-caption">Release path, from prototype to the current production system.</div></div>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">04. What it does</div>
+  <h2 class="cs-section-title">The current production system</h2>
+  <ul>
+    <li><strong>Role-based access.</strong> Each role sees and changes only what it should. Administration has its own panel.</li>
+    <li><strong>Audit logs.</strong> Changes to records are logged with who made them and when.</li>
+    <li><strong>Employee profiles and a document centre.</strong> Full profiles with a versioned status workflow for each record.</li>
+    <li><strong>Onboarding wizards.</strong> New joiners are entered through guided steps so required details are not skipped.</li>
+    <li><strong>Notifications.</strong> WhatsApp messages are sent through the WhatsApp Cloud API.</li>
+    <li><strong>Data health checks.</strong> The system flags incomplete or inconsistent records for correction.</li>
+    <li><strong>Document storage in SharePoint.</strong> Files are stored in the company's Microsoft 365 through Microsoft Graph, with chunked upload for large files and a tool that migrated existing documents.</li>
+  </ul>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">05. Before and after</div>
+  <h2 class="cs-section-title">What changed</h2>
+  <table class="before-after">
+    <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <tbody>
+    <tr><td>Records and documents were held in separate files and folders</td><td>One system of record, with documents attached to the employee</td></tr>
+    <tr><td>No reliable record of who changed what</td><td>Every change is logged</td></tr>
+    <tr><td>Access depended on who had the file</td><td>Access follows the person's role</td></tr>
+    <tr><td>Documents sat outside the company's Microsoft 365 controls</td><td>Documents live in SharePoint under the tenant's own permissions</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">06. Security considerations</div>
+  <h2 class="cs-section-title">Company data stays in the company tenant</h2>
+  <p>Storing documents in SharePoint was a deliberate choice. Identity documents are sensitive, and keeping them in Microsoft 365 puts them under the same access control, retention and sign-in protection as the rest of the company's data, instead of on a web server's disk.</p>
+</div>
+<div class="cs-section">
+  <div class="cs-section-num">07. Status and limits</div>
+  <h2 class="cs-section-title">In production, with one open item</h2>
+  <p>The system is in production at release 2.7.1. One item is still open: outgoing email should be sent through Microsoft 365 with authenticated SMTP. That change is waiting on an adjustment to the company's strict SPF policy, which I manage separately, so it has not been forced through.</p>
+  <div class="cs-callout"><strong>What is shown here.</strong> The diagram is a schematic of the release path. No employee data, addresses or credentials appear on this page.</div>
+</div>
+
+<div class="cs-nav-footer">
+  <a href="erp-ai-connector.html">Previous: Governed AI access to ERP data</a>
+  <a href="telecom-audit.html">Next: Telecom audit and controls</a>
+</div>
+</main>
+
+<footer><p>© 2026 <span>Ihsan Ullah</span>. Senior IT Engineer, Abu Dhabi, UAE.</p></footer>
+</body>
+</html>
